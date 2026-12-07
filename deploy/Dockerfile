@@ -40,7 +40,7 @@ COPY cloud ./
 RUN cargo build --release --locked -p anyplay-cloud -p anyplay-relay
 
 # debian:bookworm-slim
-FROM debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8 AS runtime
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS runtime
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
@@ -69,7 +69,7 @@ ENTRYPOINT ["anyplay-relay"]
 # Caddy as user 10001, so that the relay, which runs as the same user, can read the certificates
 # Caddy fetches. Caddy keeps its files in /data and /config.
 # caddy:2
-FROM caddy:2@sha256:504a44d7d74bd2bc28a66afc4774912fc21223ca8a67734af1c54ab2f999b489 AS caddy
+FROM caddy:2@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b AS caddy
 RUN mkdir -p /data /config \
     && chown -R 10001:10001 /data /config
 USER 10001:10001
