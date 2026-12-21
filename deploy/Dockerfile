@@ -69,7 +69,7 @@ ENTRYPOINT ["anyplay-relay"]
 # Caddy as user 10001, so that the relay, which runs as the same user, can read the certificates
 # Caddy fetches. Caddy keeps its files in /data and /config.
 # caddy:2
-FROM caddy:2@sha256:504a44d7d74bd2bc28a66afc4774912fc21223ca8a67734af1c54ab2f999b489 AS caddy
+FROM caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7 AS caddy
 RUN mkdir -p /data /config \
     && chown -R 10001:10001 /data /config
 USER 10001:10001
