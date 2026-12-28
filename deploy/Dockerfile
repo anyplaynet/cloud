@@ -18,7 +18,7 @@
 # changes only when a dependency or `network.ref` does) and then compiles the sources on top.
 
 # rust:1-bookworm
-FROM rust:1-bookworm@sha256:48b7f435b8fc6378ce43b44f15e3a47fd8919b2825f835c39bd4bd3da50af5b8 AS chef
+FROM rust:1-bookworm@sha256:ee8a3230f0354f37138a93947f3e75893448215e160623e125340aa2da114b1d AS chef
 RUN cargo install cargo-chef --version 0.1.78 --locked
 WORKDIR /src
 
@@ -40,7 +40,7 @@ COPY cloud ./
 RUN cargo build --release --locked -p anyplay-cloud -p anyplay-relay
 
 # debian:bookworm-slim
-FROM debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8 AS runtime
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS runtime
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
@@ -69,7 +69,7 @@ ENTRYPOINT ["anyplay-relay"]
 # Caddy as user 10001, so that the relay, which runs as the same user, can read the certificates
 # Caddy fetches. Caddy keeps its files in /data and /config.
 # caddy:2
-FROM caddy:2@sha256:504a44d7d74bd2bc28a66afc4774912fc21223ca8a67734af1c54ab2f999b489 AS caddy
+FROM caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7 AS caddy
 RUN mkdir -p /data /config \
     && chown -R 10001:10001 /data /config
 USER 10001:10001
